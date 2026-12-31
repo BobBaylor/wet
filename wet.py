@@ -5,6 +5,8 @@ import time
 from datetime import date, datetime, timedelta
 import signal
 import sys
+from waterlog import append_tick
+
 fOutName = '/home/pi/wet/waterlog.txt'
 tLedDuration = 0.5
 VERBOSE_METER = 1
@@ -104,8 +106,7 @@ try:
             print t,
         v = t
         cntT += 1
-        with open(fOutName,'a') as fout:
-            fout.write('%s\n' % tstamp.strftime('%y-%m-%d %H:%M:%S.%f'))
+        append_tick(fOutName, tstamp)
         time.sleep(0.09)   # add some debounce time
 
     time.sleep(0.01)
